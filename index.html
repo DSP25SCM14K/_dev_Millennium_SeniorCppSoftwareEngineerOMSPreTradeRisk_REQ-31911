@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b10">
+  <meta name="description" content="Dev Kumar — software engineer building low-latency trading systems, event-driven services, and resilient market infrastructure.">
+  <title>Dev Kumar — Trading Systems Engineer</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="Dev Kumar home"><span class="wordmark-mark">DK</span><span>DEV KUMAR</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#systems">Systems</a>
+      <a href="#experience">Experience</a>
+      <a href="#work">Selected work</a>
+      <a href="#contact" class="nav-contact">Contact <span aria-hidden="true">↗</span></a>
+    </nav>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-art" aria-hidden="true"></div>
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-copy reveal">
+        <div class="eyebrow"><span class="live-dot"></span> SYSTEMS ENGINEERING · CHICAGO, IL</div>
+        <h1 id="hero-title">Building systems<br>that move <em>with purpose.</em></h1>
+        <p class="hero-lede">I engineer low-latency trading and distributed systems where every event, microsecond, and recovery path matters.</p>
+        <div class="hero-role"><span class="role-label">FOCUS</span><span id="rotating-focus">Event-driven market systems</span><span class="caret" aria-hidden="true"></span></div>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#work">Explore selected work <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="mailto:devpatna2017@gmail.com">Get in touch <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="hero-readout" aria-label="Market systems telemetry">
+        <div class="readout-top"><span><i></i> SYSTEMS VIEW · SIMULATED</span><span class="readout-time" id="clock">--:--:-- CT</span></div>
+        <div class="readout-metric"><span>ORDER-TO-ACK</span><strong>2.6<span>µs</span></strong><small>−38% median latency</small></div>
+        <div class="sparkline-wrap"><svg class="sparkline" viewBox="0 0 280 68" role="img" aria-label="Animated latency trend"><path class="spark-fill" d="M0 53 C20 51 22 29 43 35 S63 43 78 22 S105 29 120 38 S139 21 157 28 S180 43 196 18 S221 34 237 22 S259 39 280 9 L280 68 L0 68Z"/><path class="spark-line" d="M0 53 C20 51 22 29 43 35 S63 43 78 22 S105 29 120 38 S139 21 157 28 S180 43 196 18 S221 34 237 22 S259 39 280 9"/><circle class="spark-point" cx="280" cy="9" r="3"/></svg></div>
+        <div class="readout-foot"><span>SIMULATED EVENTS</span><strong id="event-count">2,481,906</strong><span class="readout-status">ANIMATED FEED</span></div>
+      </div>
+      <div class="hero-bottom"><span>01 — 04</span><span>SCROLL TO EXPLORE</span><span class="hero-line"></span></div>
+    </section>
+
+    <section class="signal-strip" aria-label="Engineering strengths">
+      <div class="signal-item"><span class="signal-index">01</span><span>LOW LATENCY</span><b>→</b></div>
+      <div class="signal-item"><span class="signal-index">02</span><span>EVENT DRIVEN</span><b>→</b></div>
+      <div class="signal-item"><span class="signal-index">03</span><span>FAULT TOLERANT</span><b>→</b></div>
+      <div class="signal-item"><span class="signal-index">04</span><span>MEASURABLE</span><b>↗</b></div>
+    </section>
+
+    <section class="section systems-section" id="systems">
+      <div class="section-heading reveal"><div><div class="eyebrow">01 / HOW I THINK</div><h2>Follow the event.<br><em>Protect the outcome.</em></h2></div><p class="section-intro">I care about the whole lifecycle: how an event enters a system, how state stays coherent, and how a service behaves when reality gets messy.</p></div>
+      <div class="flow-card reveal">
+        <div class="flow-toolbar"><div class="window-dots"><i></i><i></i><i></i></div><span>ORDER LIFECYCLE / REFERENCE FLOW</span><span class="flow-live"><i></i> STREAMING</span></div>
+        <div class="flow-diagram" role="img" aria-label="Diagram showing a market event flowing through validation, sequencing, durable journaling, risk controls and execution, with recovery replay path">
+          <svg class="flow-connectors" viewBox="0 0 1080 260" preserveAspectRatio="none" aria-hidden="true"><path class="flow-path path-main" d="M92 110 H966"/><path class="flow-path path-replay" d="M780 185 H300 Q270 185 270 155 V130"/><circle class="packet p1" r="4"><animateMotion dur="4s" repeatCount="indefinite" path="M92 110 H966"/></circle><circle class="packet p2" r="3"><animateMotion dur="5.5s" repeatCount="indefinite" path="M92 110 H966"/></circle><circle class="packet packet-amber" r="4"><animateMotion dur="7s" repeatCount="indefinite" path="M780 185 H300 Q270 185 270 155 V130"/></circle></svg>
+          <div class="flow-node node-feed"><span class="node-icon">⇣</span><small>01 / INGEST</small><strong>Market feed</strong><em>UDP · FIX · SBE</em></div>
+          <div class="flow-node node-validate"><span class="node-icon">✓</span><small>02 / VALIDATE</small><strong>Decode &amp; check</strong><em>Schema · sequence</em></div>
+          <div class="flow-node node-sequence"><span class="node-icon">≋</span><small>03 / ORDER</small><strong>Sequence &amp; journal</strong><em>Deterministic state</em></div>
+          <div class="flow-node node-risk"><span class="node-icon">⌁</span><small>04 / CONTROL</small><strong>OMS &amp; risk</strong><em>Rules · limits</em></div>
+          <div class="flow-node node-execute"><span class="node-icon">↗</span><small>05 / DELIVER</small><strong>Gateway</strong><em>Order · recovery</em></div>
+          <div class="replay-label"><span>REPLAY / RECOVERY PATH</span><span class="replay-dashes"></span></div>
+        </div>
+        <div class="flow-legend"><span><i class="legend-cyan"></i> synchronous event path</span><span><i class="legend-amber"></i> recovery and replay</span><span class="flow-caption">DESIGNED FOR TRACEABILITY</span></div>
+      </div>
+      <div class="principles-grid">
+        <article class="principle-card reveal"><span class="principle-number">A</span><h3>Make state explainable</h3><p>Sequencing, journaling, and replay turn complex workflows into an auditable history with a known recovery point.</p><span class="principle-rule"></span></article>
+        <article class="principle-card reveal"><span class="principle-number">B</span><h3>Measure the hot path</h3><p>Profile before optimizing. Track tail latency, throughput, and resource use so improvements survive production.</p><span class="principle-rule"></span></article>
+        <article class="principle-card reveal"><span class="principle-number">C</span><h3>Build for the hard day</h3><p>Failure handling belongs in the design: bounded queues, sequence recovery, failover, and practical production support.</p><span class="principle-rule"></span></article>
+      </div>
+    </section>
+
+    <section class="metrics-band">
+      <div class="metric-block reveal"><strong><span data-count="38">0</span><small>%</small></strong><span>FASTER MEDIAN ORDER-TO-ACK</span></div>
+      <div class="metric-block reveal"><strong><span data-count="2">0</span><small>M+</small></strong><span>EVENTS / SEC, DISTRIBUTED BUS</span></div>
+      <div class="metric-block reveal"><strong><span data-count="99">0</span><small>.99%</small></strong><span>PRODUCTION UPTIME</span></div>
+      <div class="metric-context reveal"><div class="eyebrow">IMPACT, IN CONTEXT</div><p>Performance is a system property: efficient code, clear interfaces, operational discipline, and recovery all count.</p></div>
+    </section>
+
+    <section class="section experience-section" id="experience">
+      <div class="section-heading reveal"><div><div class="eyebrow">02 / EXPERIENCE</div><h2>Production work,<br><em>measured in outcomes.</em></h2></div><p class="section-intro">Eight years building and supporting trading systems across order flow, market data, messaging, and risk.</p></div>
+      <div class="experience-list">
+        <article class="experience-item reveal"><div class="experience-meta"><span>MAR 2025 — PRESENT</span><span>CHICAGO, IL</span></div><div class="experience-main"><div class="company-row"><h3>London Stock Exchange Group</h3><span class="role-tag">SOFTWARE ENGINEER</span></div><p class="experience-focus">C++ / OMS &amp; Pre-Trade Risk Controls</p><ul><li>Reduced median order-to-ack latency by 38% (4.2µs to 2.6µs) by designing high-performance C++20 services for a sequencer-based, event-driven order management platform with lock-free queues and kernel-bypass networking.</li><li>Evaluated 100% of order flow in real time at under 1µs p99 by integrating pre-trade risk controls (notional, position, price-band, fat-finger, kill switch) with the sequencer bus.</li><li>Migrated 70% of legacy order flow and 12 trading workflows onto the next-generation OMS with zero incidents by designing APIs, SBE binary message schemas, and interfaces between OMS and risk components.</li><li>Achieved sub-50ms failover with zero lost orders by building sequencer journaling, deterministic event replay, and hot-standby recovery across distributed production environments.</li><li>Cut CPU cycles per message 40% and p99.9 jitter 45% by optimizing production C++ with perf, VTune, memory pools, and NUMA tuning.</li><li>Shipped 14 releases with zero Sev-1 incidents by partnering with traders and risk stakeholders to turn trading workflows into requirements, owning the full SDLC and production support, and gating releases on P99 latency and stress tests.</li></ul></div></article>
+        <article class="experience-item reveal"><div class="experience-meta"><span>AUG 2023 — MAR 2025</span><span>TRADING SYSTEMS</span></div><div class="experience-main"><div class="company-row"><h3>Citadel</h3><span class="role-tag">SOFTWARE ENGINEER</span></div><p class="experience-focus">C++ / Low-Latency OMS/EMS &amp; Market Data</p><ul><li>Cut order-entry latency by 30% by rebuilding a C++17 FIX/OUCH/iLink 3 client-connectivity gateway with zero-copy serialization.</li><li>Blocked 100% of limit-breaching orders at under 400ns per order by building C++17 pre-trade risk checks (order size, credit, position, price collars) for cross-asset order flow.</li><li>Scaled order-state messaging to 2M+ msgs/sec by designing an event-driven multicast bus with custom binary schemas, sequence numbers, and retransmission across distributed OMS nodes.</li><li>Increased order book capacity 2.5x by building lock-free CME MDP 3.0 and ITCH market-data handlers with TCP replay recovery.</li><li>Cut post-trade analysis from hours to minutes by building KDB+/q time-series pipelines and Java services on order and fill data.</li><li>Reduced risk-limit update latency by 60% by building Java server-side APIs for limit configuration, synced to C++ risk engines.</li></ul></div></article>
+        <article class="experience-item reveal"><div class="experience-meta"><span>APR 2018 — AUG 2023</span><span>REAL-TIME SYSTEMS</span></div><div class="experience-main"><div class="company-row"><h3>Tata Group</h3><span class="role-tag">SOFTWARE ENGINEER</span></div><p class="experience-focus">C++ / Server-Side Trading Systems</p><ul><li>Processed 500K+ msgs/sec at sub-100µs latency by building server-side C++ order routing and market-data systems on Linux for the futures and options hedging desk.</li><li>Reduced order rejects by 45% by translating desk trading workflows into an event-driven C++ order lifecycle state machine.</li><li>Raised throughput by 60% by redesigning multithreaded schedulers, thread pools, and cache-aware C++14/17 data structures.</li><li>Sustained 99.99% uptime by designing fault-tolerant TCP/IP and UDP multicast messaging with heartbeats, failover, and replay recovery.</li><li>Cut defect rates by 40% by mentoring 10-15 engineers, leading design reviews, and driving CI/CD, GoogleTest, and sanitizer testing.</li></ul></div></article>
+      </div>
+    </section>
+
+    <section class="toolkit-section">
+      <div class="toolkit-inner reveal"><div><div class="eyebrow">03 / ENGINEERING TOOLKIT</div><h2>Comfortable from<br><em>packet to process.</em></h2></div><div class="toolkit-groups"><div><span>LANGUAGES</span><p>C++14 / 17 / 20 · Java · Python · C · KDB+/q</p></div><div><span>ARCHITECTURE</span><p>Event-driven · Sequencer bus · Binary schemas · Distributed systems</p></div><div><span>PERFORMANCE</span><p>Lock-free concurrency · Linux · NUMA · Kernel bypass · perf · VTune</p></div><div><span>DELIVERY</span><p>Full SDLC · Production support · CI/CD · GoogleTest · Sanitizers</p></div></div></div>
+    </section>
+
+    <section class="section work-section" id="work">
+      <div class="section-heading reveal"><div><div class="eyebrow">04 / SELECTED WORK</div><h2>Systems, tools<br><em>&amp; experiments.</em></h2></div><p class="section-intro">A working portfolio across market infrastructure, operating systems, distributed services, and applied research.</p></div>
+      <div class="project-controls reveal"><div class="project-count"><strong id="project-total">00</strong><span>PROJECTS &amp; RESEARCH</span></div><div class="filter-set" role="group" aria-label="Filter projects"><button class="filter-button is-active" data-filter="all">All work</button><button class="filter-button" data-filter="systems">Systems</button><button class="filter-button" data-filter="trading">Trading</button><button class="filter-button" data-filter="software">Software</button><button class="filter-button" data-filter="research">Research</button></div></div>
+      <div class="project-grid" id="project-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="education-section">
+      <div class="education-inner reveal"><div class="eyebrow">FOUNDATION</div><div class="education-item"><span>MS</span><div><strong>Illinois Institute of Technology</strong><small>Master of Science · Computer Science</small></div></div><div class="education-item"><span>BS</span><div><strong>National Institute of Technology Calicut</strong><small>Bachelor of Science · Computer Science</small></div></div><a class="scholar-link" href="https://scholar.google.com/citations?user=VXIu5a4AAAAJ&amp;hl=en" target="_blank" rel="noreferrer">Google Scholar <span>↗</span></a></div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="contact-glow" aria-hidden="true"></div><div class="contact-inner reveal"><div class="eyebrow"><span class="live-dot"></span> OPEN TO A GOOD SYSTEMS PROBLEM</div><h2>Let’s build<br><em>what’s next.</em></h2><p>Have a hard systems problem, a market infrastructure idea, or a role where reliability and performance matter? I’d like to hear about it.</p><div class="contact-actions"><a class="button button-primary" href="mailto:devpatna2017@gmail.com">devpatna2017@gmail.com <span aria-hidden="true">↗</span></a><a class="button button-ghost" href="https://github.com/devthedevil" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a><a class="button button-ghost" href="https://leetcode.com/u/dev_kumar_dklv/" target="_blank" rel="noreferrer">LeetCode <span aria-hidden="true">↗</span></a></div></div>
+    </section>
+  </main>
+</body>
+</html>
