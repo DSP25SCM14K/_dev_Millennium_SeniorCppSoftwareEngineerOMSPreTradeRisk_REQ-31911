@@ -35,6 +35,27 @@ const revealObserver = new IntersectionObserver((entries, observer) => {
 }, {threshold:.12});
 document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
 
+const counterObserver = new IntersectionObserver((entries, observer) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const valueNode = entry.target;
+    const target = Number(valueNode.dataset.count);
+    if (!Number.isFinite(target)) { observer.unobserve(valueNode); return; }
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const duration = reducedMotion ? 0 : 1150;
+    const start = performance.now();
+    const tick = now => {
+      const progress = duration === 0 ? 1 : Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      valueNode.textContent = Math.round(target * eased).toLocaleString("en-US");
+      if (progress < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    observer.unobserve(valueNode);
+  });
+}, {threshold:.6});
+document.querySelectorAll("[data-count]").forEach(el => counterObserver.observe(el));
+
 document.querySelectorAll(".filter-button").forEach(button => button.addEventListener("click", () => {
   document.querySelectorAll(".filter-button").forEach(b => b.classList.toggle("is-active", b === button));
   const filter = button.dataset.filter;
